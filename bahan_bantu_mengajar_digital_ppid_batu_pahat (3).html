@@ -1,0 +1,3580 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAHAN BANTU MENGAJAR DIGITAL PPID BATU PAHAT</title>
+    <!-- Google Fonts untuk tipografi moden, mesra dan premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. PEMBOLEH UBAH TEMA (DESIGN TOKENS - VANILLA CSS)
+           ========================================================= */
+        :root {
+            --bg-main: #f4f7ff;
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-solid: #ffffff;
+            --text-dark: #161e31;
+            --text-muted: #5a6782;
+            --border-soft: rgba(99, 102, 241, 0.14);
+
+            /* Warna Gradien Premium & Berwarna-warni */
+            --grad-primary: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+            --grad-student: linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #6366f1 100%);
+            --grad-admin: linear-gradient(135deg, #f97316 0%, #ec4899 55%, #8b5cf6 100%);
+            --grad-publish: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+            /* Warna Kategori */
+            --cat-video: linear-gradient(135deg, #ff416c, #ff4b2b);
+            --cat-kuiz: linear-gradient(135deg, #7f00ff, #e100ff);
+            --cat-nota: linear-gradient(135deg, #00b09b, #96c93d);
+
+            /* Bayang-bayang (Shadows) */
+            --shadow-sm: 0 4px 12px rgba(22, 30, 49, 0.06);
+            --shadow-md: 0 12px 30px rgba(79, 70, 229, 0.12);
+            --shadow-lg: 0 22px 50px rgba(79, 70, 229, 0.18);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 26px;
+            --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =========================================================
+           2. ASAS & LATAR BELAKANG BERGERAK (ANIMATED MESH)
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.55;
+            position: relative;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.2px;
+        }
+
+        /* Elemen Latar Belakang Berwarna-warni yang Bergerak */
+        .bg-animated-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 15% 15%, #e0e7ff 0%, transparent 45%),
+                        radial-gradient(circle at 85% 20%, #fce7f3 0%, transparent 45%),
+                        radial-gradient(circle at 50% 85%, #dcfce7 0%, transparent 50%),
+                        #f8faff;
+        }
+
+        .floating-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.55;
+            animation: floatBlob 18s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            width: 340px;
+            height: 340px;
+            background: #818cf8;
+            top: -80px;
+            left: -80px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 380px;
+            height: 380px;
+            background: #f472b6;
+            top: 25%;
+            right: -120px;
+            animation-delay: -4s;
+            animation-duration: 22s;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #34d399;
+            bottom: -90px;
+            left: 20%;
+            animation-delay: -8s;
+            animation-duration: 20s;
+        }
+
+        .blob-4 {
+            width: 240px;
+            height: 240px;
+            background: #fbbf24;
+            bottom: 18%;
+            right: 22%;
+            animation-delay: -11s;
+            animation-duration: 16s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, -35px) scale(1.12); }
+            100% { transform: translate(-30px, 40px) scale(0.95); }
+        }
+
+        /* Bentuk Geometrik Halus Bergerak */
+        .floating-shapes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.22;
+            animation: driftUp 16s linear infinite;
+        }
+
+        .shape:nth-child(1) { left: 8%; bottom: -40px; font-size: 28px; animation-duration: 15s; }
+        .shape:nth-child(2) { left: 26%; bottom: -40px; font-size: 22px; animation-duration: 19s; animation-delay: 3s; }
+        .shape:nth-child(3) { left: 52%; bottom: -40px; font-size: 30px; animation-duration: 17s; animation-delay: 6s; }
+        .shape:nth-child(4) { left: 74%; bottom: -40px; font-size: 24px; animation-duration: 21s; animation-delay: 2s; }
+        .shape:nth-child(5) { left: 90%; bottom: -40px; font-size: 26px; animation-duration: 14s; animation-delay: 8s; }
+
+        @keyframes driftUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.28; }
+            85% { opacity: 0.28; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* =========================================================
+           3. SUSUN ATUR UTAMA & UTILITI
+           ========================================================= */
+        .app-container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 20px 135px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Butang Umum */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--grad-primary);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(147, 51, 234, 0.28);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(147, 51, 234, 0.38);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text-dark);
+            border: 1.5px solid rgba(99, 102, 241, 0.25);
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            border-color: #6366f1;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(239, 68, 68, 0.35);
+        }
+
+        .btn-publish {
+            background: var(--grad-publish);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+            position: relative;
+        }
+
+        .btn-publish.has-changes {
+            animation: pulseGlow 1.8s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+            50% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+        }
+
+        /* =========================================================
+           4. DASHBOARD HADAPAN (LANDING / ROLE SELECTION)
+           ========================================================= */
+        .landing-hero {
+            text-align: center;
+            padding: 36px 20px 26px;
+        }
+
+        .hero-logo-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 16px;
+        }
+
+        .hero-logo-img,
+        .hero-logo-fallback {
+            width: 155px;
+            height: auto;
+            max-width: 45vw;
+            max-height: 165px;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 26px rgba(79, 70, 229, 0.22));
+            animation: logoFloat 4s ease-in-out infinite;
+            transition: var(--transition);
+        }
+
+        .hero-logo-img:hover,
+        .hero-logo-fallback:hover {
+            transform: scale(1.06);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .saknj-tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 22px;
+            margin: 4px auto 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(236, 72, 153, 0.12), rgba(245, 158, 11, 0.15));
+            border: 1.5px solid rgba(99, 102, 241, 0.28);
+            color: #312e81;
+            font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.1);
+        }
+
+        .org-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #4f46e5;
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+
+        .org-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+        }
+
+        .hero-title {
+            font-size: clamp(1.9rem, 4.4vw, 3.35rem);
+            line-height: 1.16;
+            font-weight: 700;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 14px;
+        }
+
+        .hero-subtitle {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            color: var(--text-muted);
+            font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+        }
+
+        /* Kad Pilihan Peranan (Murid & Admin) */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px;
+            max-width: 920px;
+            margin: 0 auto 34px;
+        }
+
+        .role-card {
+            position: relative;
+            overflow: hidden;
+            padding: 34px 28px;
+            border-radius: var(--radius-lg);
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 270px;
+        }
+
+        .role-card.student-card {
+            background: var(--grad-student);
+        }
+
+        .role-card.admin-card {
+            background: var(--grad-admin);
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            top: -65px;
+            right: -55px;
+            transition: var(--transition);
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px) scale(1.015);
+            box-shadow: 0 28px 55px rgba(37, 99, 235, 0.28);
+        }
+
+        .role-card:hover::before {
+            transform: scale(1.22);
+        }
+
+        .role-icon-wrap {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22);
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+
+        .role-card h2 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+        }
+
+        .role-card p {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.96rem;
+            margin-bottom: 22px;
+        }
+
+        .role-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--text-dark);
+            padding: 11px 20px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+            transition: var(--transition);
+        }
+
+        .role-card:hover .role-cta {
+            gap: 13px;
+        }
+
+        /* Bar Statistik Ringkas di Dashboard */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            padding: 18px 20px;
+            text-align: center;
+            border-radius: var(--radius-md);
+        }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           5. BAR NAVIGASI ATAS (MURID & ADMIN)
+           ========================================================= */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 16px 22px;
+            margin-bottom: 24px;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: #ffffff;
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            box-shadow: 0 8px 18px rgba(99, 102, 241, 0.22);
+            border: 1.5px solid rgba(99, 102, 241, 0.18);
+            overflow: hidden;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-text h2 {
+            font-size: 1.08rem;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mode-chip {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mode-chip.student {
+            background: rgba(14, 165, 233, 0.14);
+            color: #0284c7;
+        }
+
+        .mode-chip.admin {
+            background: rgba(236, 72, 153, 0.14);
+            color: #db2777;
+        }
+
+        /* =========================================================
+           6. PILIHAN DARJAH 1 - DARJAH KHAS (BERWARNA-WARNI)
+           ========================================================= */
+        .section-heading {
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .darjah-selector {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .darjah-btn {
+            border: none;
+            border-radius: 18px;
+            padding: 14px 10px;
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.82;
+        }
+
+        .darjah-btn span.d-emoji {
+            font-size: 1.35rem;
+        }
+
+        .darjah-btn:hover {
+            transform: translateY(-4px);
+            opacity: 1;
+        }
+
+        .darjah-btn.active {
+            opacity: 1;
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+            outline: 3px solid #fff;
+            outline-offset: -3px;
+        }
+
+        .d-1 { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+        .d-2 { background: linear-gradient(135deg, #f97316, #facc15); }
+        .d-3 { background: linear-gradient(135deg, #10b981, #34d399); }
+        .d-4 { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+        .d-5 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+        .d-6 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+        .d-khas { background: linear-gradient(135deg, #7c3aed, #d97706); }
+
+        /* =========================================================
+           7. TAB 3 BAHAGIAN (VIDEO, KUIZ, NOTA) & KAD BAHAN
+           ========================================================= */
+        .portal-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cat-tab {
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            padding: 11px 20px;
+            border-radius: 16px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cat-tab:hover {
+            transform: translateY(-2px);
+        }
+
+        .cat-tab .count-pill {
+            background: rgba(15, 23, 42, 0.08);
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+
+        .cat-tab.active.tab-video {
+            background: var(--cat-video);
+            color: #fff;
+            box-shadow: 0 10px 22px rgba(255, 65, 108, 0.35);
+        }
+
+        .cat-tab.active.tab-kuiz {
+            background: var(--cat-kuiz);
+            color: #fff;
+            box-shadow: 0 10px 22px rgba(127, 0, 255, 0.35);
+        }
+
+        .cat-tab.active.tab-nota {
+            background: var(--cat-nota);
+            color: #fff;
+            box-shadow: 0 10px 22px rgba(0, 176, 155, 0.35);
+        }
+
+        .cat-tab.active .count-pill {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 240px;
+            flex: 1;
+            max-width: 340px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            border-radius: 16px;
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            background: rgba(255, 255, 255, 0.92);
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Grid Kad Bahan */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .material-card {
+            background: var(--surface-solid);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .material-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-thumb-wrap {
+            position: relative;
+            width: 100%;
+            height: 175px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0e7ff, #fce7f3);
+        }
+
+        .card-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .material-card:hover .card-thumb {
+            transform: scale(1.07);
+        }
+
+        .card-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .badge-tag {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #fff;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        .badge-video { background: var(--cat-video); }
+        .badge-kuiz { background: var(--cat-kuiz); }
+        .badge-nota { background: var(--cat-nota); }
+        .badge-darjah { background: rgba(22, 30, 49, 0.75); }
+
+        .card-body {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .card-source-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.1);
+            color: #4f46e5;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .card-footer-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .card-footer-actions .btn {
+            flex: 1;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 54px 24px;
+            background: rgba(255, 255, 255, 0.78);
+            border-radius: 24px;
+            border: 2px dashed rgba(99, 102, 241, 0.25);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 3.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* =========================================================
+           8. PAPARAN ADMIN (BORANG TAMBAH + PUBLISH BANNER + LOGO + AWAN)
+           ========================================================= */
+        .publish-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 16px 22px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12));
+            border: 1.5px solid rgba(16, 185, 129, 0.35);
+            transition: var(--transition);
+        }
+
+        .publish-banner.pending {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(236, 72, 153, 0.14));
+            border-color: rgba(245, 158, 11, 0.55);
+        }
+
+        .publish-info h3 {
+            font-size: 1.05rem;
+            margin-bottom: 2px;
+        }
+
+        .publish-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .publish-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sync-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.14);
+            color: #047857;
+            margin-top: 6px;
+        }
+
+        .sync-status-pill.offline {
+            background: rgba(99, 102, 241, 0.12);
+            color: #4338ca;
+        }
+
+        /* Kad Tetapan Logo Dashboard */
+        .logo-settings-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 22px;
+            margin-bottom: 24px;
+            border-radius: 20px;
+        }
+
+        .logo-settings-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .logo-settings-preview {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1.5px solid rgba(99, 102, 241, 0.22);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .logo-settings-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-settings-info h3 {
+            font-size: 1.02rem;
+            margin-bottom: 3px;
+        }
+
+        .logo-settings-info p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .logo-settings-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Kad Segerak Awan */
+        .cloud-sync-card {
+            padding: 18px 22px;
+            margin-bottom: 24px;
+            border-radius: 20px;
+        }
+
+        .cloud-sync-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .cloud-sync-row input {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* Susun Atur 2 Lajur Admin */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 400px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .admin-form-card {
+            padding: 24px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 13px;
+            border: 1.5px solid rgba(99, 102, 241, 0.22);
+            background: rgba(255, 255, 255, 0.94);
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        /* Butang Pilihan Sumber Bahan (Link vs PDF/PNG) */
+        .source-type-toggle {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .source-type-btn {
+            border: 1.5px solid rgba(99, 102, 241, 0.22);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text-dark);
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .source-type-btn.active {
+            background: var(--grad-primary);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 6px 14px rgba(99, 102, 241, 0.25);
+        }
+
+        /* Zon Muat Naik Fail */
+        .file-upload-zone {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 16px 14px;
+            border-radius: 14px;
+            border: 2px dashed rgba(99, 102, 241, 0.35);
+            background: rgba(99, 102, 241, 0.04);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .file-upload-zone:hover,
+        .file-upload-zone.dragover {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .file-upload-zone input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        .file-upload-hint {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .file-name-tag {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.12);
+            color: #065f46;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .file-name-tag.show {
+            display: flex;
+        }
+
+        .btn-clear-img {
+            border: none;
+            background: rgba(239, 68, 68, 0.15);
+            color: #dc2626;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .img-preview-box {
+            margin-top: 10px;
+            height: 130px;
+            border-radius: 14px;
+            border: 1.5px dashed rgba(99, 102, 241, 0.25);
+            background: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .img-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            border-radius: 10px;
+        }
+
+        .admin-list-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* =========================================================
+           9. MODAL (KATA LALUAN ADMIN, PADAM, PREVIEW TERUS & FULLSCREEN)
+           ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeInOverlay 0.25s ease;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border-radius: 26px;
+            padding: 30px 26px;
+            text-align: center;
+            box-shadow: 0 28px 65px rgba(15, 23, 42, 0.35);
+            animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-box.shake {
+            animation: shakeBox 0.4s ease;
+        }
+
+        @keyframes shakeBox {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-6px); }
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: var(--grad-admin);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            box-shadow: 0 12px 24px rgba(236, 72, 153, 0.3);
+        }
+
+        .password-wrap {
+            position: relative;
+            margin: 16px 0 8px;
+        }
+
+        .password-wrap input {
+            padding-right: 46px;
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+        }
+
+        .error-msg {
+            min-height: 20px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #dc2626;
+            margin-bottom: 12px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+        }
+
+        /* Modal Preview Terus (Video & Nota) + Full Screen */
+        .preview-modal-box {
+            width: 100%;
+            max-width: 1040px;
+            height: 86vh;
+            background: #0f172a;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 75px rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .preview-modal-box:fullscreen,
+        .preview-modal-box:-webkit-full-screen,
+        .preview-modal-box.pseudo-fullscreen {
+            width: 100vw !important;
+            max-width: 100vw !important;
+            height: 100vh !important;
+            border-radius: 0 !important;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+        }
+
+        .preview-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            background: #1e293b;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .preview-title-wrap h3 {
+            font-size: 1.02rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preview-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-preview-action {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-preview-action:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-preview-close {
+            background: rgba(239, 68, 68, 0.85);
+            border-color: transparent;
+        }
+
+        .btn-preview-close:hover {
+            background: #dc2626;
+        }
+
+        .preview-body {
+            flex: 1;
+            width: 100%;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            position: relative;
+        }
+
+        .preview-body iframe,
+        .preview-body embed {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        .preview-body video {
+            max-width: 100%;
+            max-height: 100%;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .preview-body img.preview-full-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            padding: 12px;
+        }
+
+        .preview-note-bar {
+            padding: 9px 18px;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* =========================================================
+           10. NOTIFIKASI TOAST
+           ========================================================= */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+        }
+
+        .toast {
+            padding: 13px 18px;
+            border-radius: 16px;
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+            animation: slideInToast 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.success { background: linear-gradient(135deg, #10b981, #059669); }
+        .toast.info { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+        .toast.warn { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+
+        @keyframes slideInToast {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* =========================================================
+           11. MASKOT ROBOT BERGERAK (ROBO-PPID) & KAWALAN TERAPUNG
+           ========================================================= */
+        .robot-stage {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 10px;
+            height: 112px;
+            pointer-events: none;
+            z-index: 50;
+            overflow: visible;
+        }
+
+        .robot-walker {
+            position: absolute;
+            bottom: 0;
+            left: 24px;
+            width: 86px;
+            height: 98px;
+            pointer-events: auto;
+            cursor: pointer;
+            user-select: none;
+            will-change: transform;
+        }
+
+        .robot-svg-wrap {
+            width: 86px;
+            height: 98px;
+            animation: roboHover 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 12px 16px rgba(79, 70, 229, 0.28));
+            transition: transform 0.25s ease;
+        }
+
+        .robot-walker.facing-left .robot-svg-wrap {
+            transform: scaleX(-1);
+        }
+
+        @keyframes roboHover {
+            0%, 100% { translate: 0 0px; }
+            50% { translate: 0 -9px; }
+        }
+
+        .robot-speech {
+            position: absolute;
+            bottom: 104px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.92);
+            background: #fff;
+            color: var(--text-dark);
+            padding: 9px 14px;
+            border-radius: 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            max-width: 260px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 12px 26px rgba(79, 70, 229, 0.22);
+            border: 1.5px solid rgba(99, 102, 241, 0.24);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.28s ease;
+        }
+
+        .robot-speech.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .robot-eye {
+            transform-origin: center;
+            animation: roboBlink 4s infinite;
+        }
+
+        @keyframes roboBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.12); }
+        }
+
+        .robot-arm-right {
+            transform-origin: 72px 54px;
+            animation: roboWave 2.4s ease-in-out infinite;
+        }
+
+        @keyframes roboWave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-18deg); }
+        }
+
+        .robot-thruster {
+            transform-origin: 45px 83px;
+            animation: flameFlicker 0.35s ease-in-out infinite alternate;
+        }
+
+        @keyframes flameFlicker {
+            from { transform: scaleY(0.85); opacity: 0.8; }
+            to { transform: scaleY(1.15); opacity: 1; }
+        }
+
+        .robot-antenna-light {
+            animation: antennaPulse 1.5s infinite alternate;
+        }
+
+        @keyframes antennaPulse {
+            from { fill: #38bdf8; }
+            to { fill: #f472b6; }
+        }
+
+        /* Butang Kawalan Muzik & Robot di Bawah Kanan */
+        .floating-controls {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 60;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .music-toggle-btn,
+        .robot-toggle-btn {
+            border: 1.5px solid rgba(99, 102, 241, 0.25);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            color: var(--text-dark);
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(22, 30, 49, 0.12);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .music-toggle-btn:hover,
+        .robot-toggle-btn:hover {
+            transform: translateY(-2px);
+            border-color: #6366f1;
+        }
+
+        .music-toggle-btn.playing {
+            background: var(--grad-primary);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .eq-bars span {
+            width: 3px;
+            height: 4px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: height 0.2s;
+        }
+
+        .music-toggle-btn.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.6s infinite alternate; }
+        .music-toggle-btn.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.45s 0.15s infinite alternate; }
+        .music-toggle-btn.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.7s 0.25s infinite alternate; }
+
+        @keyframes eqBounce {
+            from { height: 3px; }
+            to { height: 12px; }
+        }
+
+        /* =========================================================
+           12. RESPONSIF (TABLET & TELEFON PINTAR)
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .darjah-selector {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+            .admin-form-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-strip {
+                grid-template-columns: 1fr;
+            }
+            .darjah-selector {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+            .preview-modal-box {
+                height: 92vh;
+            }
+            .floating-controls {
+                right: 10px;
+                bottom: 10px;
+            }
+            .music-toggle-btn,
+            .robot-toggle-btn {
+                padding: 8px 11px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Latar Belakang Beranimasi -->
+    <div class="bg-animated-canvas" aria-hidden="true">
+        <div class="floating-blob blob-1"></div>
+        <div class="floating-blob blob-2"></div>
+        <div class="floating-blob blob-3"></div>
+        <div class="floating-blob blob-4"></div>
+    </div>
+
+    <div class="floating-shapes" aria-hidden="true">
+        <div class="shape">✨</div>
+        <div class="shape">📚</div>
+        <div class="shape">🌟</div>
+        <div class="shape">🎓</div>
+        <div class="shape">💡</div>
+    </div>
+
+    <!-- Bekas Notifikasi Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <main class="app-container">
+        <!-- =====================================================
+             PAPARAN 1: DASHBOARD HADAPAN (PILIHAN MURID / ADMIN)
+             ===================================================== -->
+        <section id="viewLanding" class="view-section active">
+            <div class="landing-hero">
+                <div class="hero-logo-wrap">
+                    <img id="heroLogoImg" class="hero-logo-img" src="MEDIA-removebg-preview_2.png" alt="Logo Media Pendidikan PPID BP" onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='block';">
+                    <!-- Sandaran SVG Rasmi jika fail imej belum dimuat naik -->
+                    <svg id="heroLogoFallback" class="hero-logo-fallback" style="display:none;" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" aria-label="Logo PPID BP">
+                        <defs>
+                            <linearGradient id="logoGradBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#4f46e5"/>
+                                <stop offset="100%" stop-color="#ec4899"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="90" cy="76" r="56" fill="#ffffff" stroke="#161e31" stroke-width="5"/>
+                        <circle cx="90" cy="76" r="48" fill="url(#logoGradBg)" opacity="0.14"/>
+                        <text x="90" y="88" text-anchor="middle" font-size="44">🕌</text>
+                        <path d="M24 126 Q90 112 156 126 L148 158 Q90 146 32 158 Z" fill="#ffffff" stroke="#161e31" stroke-width="3.5"/>
+                        <text x="90" y="139" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11.5" fill="#161e31">MEDIA PENDIDIKAN</text>
+                        <text x="90" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="12" fill="#ea580c">PPID BATU PAHAT</text>
+                    </svg>
+                </div>
+
+                <div class="org-pill">
+                    <span class="org-dot"></span>
+                    Portal Pembelajaran Digital Interaktif
+                </div>
+
+                <h1 class="hero-title">BAHAN BANTU MENGAJAR DIGITAL<br>PPID BATU PAHAT</h1>
+
+                <div class="saknj-tagline">
+                    🕌 Khas Untuk Sekolah Agama Kerajaan Negeri Johor.
+                </div>
+
+                <p class="hero-subtitle">
+                    Akses koleksi video pembelajaran, kuiz interaktif, dan nota digital berkualiti dari Darjah 1 hingga Darjah Khas dalam satu hab moden yang ceria dan mudah digunakan.
+                </p>
+
+                <!-- 2 Pilihan Utama: Murid & Admin -->
+                <div class="role-grid">
+                    <div class="role-card student-card" id="btnChooseStudent" role="button" tabindex="0">
+                        <div>
+                            <div class="role-icon-wrap">🎒</div>
+                            <span class="role-badge">AKSES TERUS • TANPA KATA LALUAN</span>
+                            <h2>Mod Murid</h2>
+                            <p>Terus layari bahan video, kuiz dan nota mengikut Darjah 1 hingga Darjah Khas dengan paparan skrin penuh yang selesa.</p>
+                        </div>
+                        <div class="role-cta">Masuk Portal Murid ➜</div>
+                    </div>
+
+                    <div class="role-card admin-card" id="btnChooseAdmin" role="button" tabindex="0">
+                        <div>
+                            <div class="role-icon-wrap">🛡️</div>
+                            <span class="role-badge">DILINDUNGI KATA LALUAN</span>
+                            <h2>Mod Admin</h2>
+                            <p>Urus, muat naik bahan (Link / PDF / PNG), tukar logo dashboard, dan tekan Publish untuk kemaskini semua pengguna.</p>
+                        </div>
+                        <div class="role-cta">Log Masuk Admin 🔐</div>
+                    </div>
+                </div>
+
+                <!-- Statistik Ringkas -->
+                <div class="stats-strip">
+                    <div class="glass-card stat-box">
+                        <div class="stat-num" id="statTotalMaterials">0</div>
+                        <div class="stat-label">Jumlah Bahan Aktif</div>
+                    </div>
+                    <div class="glass-card stat-box">
+                        <div class="stat-num">7 Tahap</div>
+                        <div class="stat-label">Darjah 1 – Darjah Khas</div>
+                    </div>
+                    <div class="glass-card stat-box">
+                        <div class="stat-num">3 Bahagian</div>
+                        <div class="stat-label">Video • Kuiz • Nota</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAPARAN 2: PORTAL MURID
+             ===================================================== -->
+        <section id="viewStudent" class="view-section">
+            <header class="glass-card topbar">
+                <div class="topbar-brand">
+                    <div class="brand-logo">
+                        <img id="studentBrandLogoImg" src="MEDIA-removebg-preview_2.png" alt="Logo PPID BP" onerror="this.style.display='none'; document.getElementById('studentBrandLogoFallback').style.display='inline';">
+                        <span id="studentBrandLogoFallback" style="display:none;">🕌</span>
+                    </div>
+                    <div class="brand-text">
+                        <h2>BBM DIGITAL PPID BATU PAHAT</h2>
+                        <span>Khas Untuk Sekolah Agama Kerajaan Negeri Johor</span>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="mode-chip student">🎒 Mod Murid</span>
+                    <span class="sync-status-pill" id="studentLiveBadge" style="margin-top:0;">🟢 Segerak Langsung</span>
+                    <button class="btn btn-outline" id="btnRefreshStudentData" title="Muat semula bahan terkini">🔄 Kemaskini</button>
+                    <button class="btn btn-outline" id="btnStudentBack">🏠 Dashboard Utama</button>
+                </div>
+            </header>
+
+            <!-- Pilihan Darjah 1 hingga Darjah Khas -->
+            <div class="section-heading">📚 Pilih Tahap Darjah Anda:</div>
+            <div class="darjah-selector" id="studentDarjahSelector"></div>
+
+            <!-- 3 Bahagian: Video, Kuiz, Nota + Carian -->
+            <div class="portal-controls">
+                <div class="category-tabs" id="studentCategoryTabs">
+                    <button class="cat-tab tab-video active" data-cat="video">
+                        🎬 Video <span class="count-pill" id="countVideo">0</span>
+                    </button>
+                    <button class="cat-tab tab-kuiz" data-cat="kuiz">
+                        🧩 Kuiz <span class="count-pill" id="countKuiz">0</span>
+                    </button>
+                    <button class="cat-tab tab-nota" data-cat="nota">
+                        📖 Nota <span class="count-pill" id="countNota">0</span>
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="studentSearchInput" placeholder="Cari tajuk bahan...">
+                </div>
+            </div>
+
+            <!-- Senarai Kad Bahan Murid -->
+            <div class="materials-grid" id="studentMaterialsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             PAPARAN 3: PANEL PENGURUSAN ADMIN
+             ===================================================== -->
+        <section id="viewAdmin" class="view-section">
+            <header class="glass-card topbar">
+                <div class="topbar-brand">
+                    <div class="brand-logo" id="adminBrandLogoWrap">
+                        <img id="adminBrandLogoImg" src="MEDIA-removebg-preview_2.png" alt="Logo PPID BP" onerror="this.style.display='none'; document.getElementById('adminBrandLogoFallback').style.display='inline';">
+                        <span id="adminBrandLogoFallback" style="display:none;">🛡️</span>
+                    </div>
+                    <div class="brand-text">
+                        <h2>PANEL ADMIN • PPID BATU PAHAT</h2>
+                        <span>Pengurusan Bahan Bantu Mengajar Digital</span>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="mode-chip admin">🔐 Mod Admin</span>
+                    <button class="btn btn-outline" id="btnPreviewStudent">👁️ Lihat Paparan Murid</button>
+                    <button class="btn btn-outline" id="btnAdminLogout">🚪 Log Keluar</button>
+                </div>
+            </header>
+
+            <!-- Banner Status & Butang Publish -->
+            <div class="publish-banner" id="publishBanner">
+                <div class="publish-info">
+                    <h3 id="publishStatusTitle">✅ Semua bahan telah dipublish kepada murid</h3>
+                    <p id="publishStatusDesc">Sebarang penambahan, suntingan atau pemadaman perlu ditekan butang Publish supaya murid di semua pelayar terus menerima bahan terkini secara serta-merta.</p>
+                    <div class="sync-status-pill offline" id="cloudSyncStatusBadge">⏳ Menghubungkan segerak masa nyata merentas pelayar...</div>
+                </div>
+                <div class="publish-actions">
+                    <button class="btn btn-publish" id="btnPublishChanges">
+                        🚀 Publish Perubahan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tetapan Logo Dashboard (Boleh Ditukar Bila-bila Masa oleh Admin) -->
+            <div class="glass-card logo-settings-card" id="logoSettingsCard">
+                <div class="logo-settings-left">
+                    <div class="logo-settings-preview">
+                        <img id="adminLogoPreviewImg" src="MEDIA-removebg-preview_2.png" alt="Pratonton Logo Dashboard" onerror="this.style.display='none'; document.getElementById('adminLogoPreviewFallback').style.display='inline';">
+                        <span id="adminLogoPreviewFallback" style="display:none; font-size:1.8rem;">🏫</span>
+                    </div>
+                    <div class="logo-settings-info">
+                        <h3>🎨 Tetapan Logo Dashboard</h3>
+                        <p>Muat naik fail imej (PNG, JPG, WEBP, GIF) untuk menukar logo di halaman hadapan dan portal. Tekan <strong>Publish Perubahan</strong> untuk segerak ke semua pelayar.</p>
+                    </div>
+                </div>
+                <div class="logo-settings-actions">
+                    <input type="file" id="inputDashboardLogoFile" accept="image/png, image/jpeg, image/jpg, image/webp, image/gif" style="display:none;">
+                    <label for="inputDashboardLogoFile" class="btn btn-primary" style="cursor:pointer;">
+                        🖼️ Muat Naik Logo Baru
+                    </label>
+                    <button type="button" class="btn btn-outline" id="btnResetDashboardLogo" style="display:none;">
+                        🔄 Logo Asal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Susun Atur 2 Lajur Admin: Borang & Senarai -->
+            <div class="admin-layout">
+                <!-- Borang Tambah / Sunting Bahan -->
+                <div class="glass-card admin-form-card">
+                    <h3 class="section-heading" id="adminFormTitle">➕ Tambah Bahan Baru</h3>
+                    <form id="adminMaterialForm">
+                        <input type="hidden" id="editMaterialId">
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="inputDarjah">Pilih Darjah</label>
+                                <select id="inputDarjah" class="form-control" required>
+                                    <option value="darjah1">Darjah 1</option>
+                                    <option value="darjah2">Darjah 2</option>
+                                    <option value="darjah3">Darjah 3</option>
+                                    <option value="darjah4">Darjah 4</option>
+                                    <option value="darjah5">Darjah 5</option>
+                                    <option value="darjah6">Darjah 6</option>
+                                    <option value="darjahkhas">Darjah Khas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputCategory">Bahagian</label>
+                                <select id="inputCategory" class="form-control" required>
+                                    <option value="video">🎬 Video</option>
+                                    <option value="kuiz">🧩 Kuiz</option>
+                                    <option value="nota">📖 Nota</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputTitle">Tajuk Bahan</label>
+                            <input type="text" id="inputTitle" class="form-control" placeholder="Contoh: Pengenalan Huruf Jawi" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sumber Bahan (Link / PDF / Imej PNG)</label>
+                            <input type="hidden" id="inputSourceType" value="link">
+                            <input type="hidden" id="inputMaterialData">
+                            <input type="hidden" id="inputMaterialFileName">
+                            <input type="hidden" id="inputMaterialFileType">
+
+                            <div class="source-type-toggle">
+                                <button type="button" class="source-type-btn active" id="btnSourceLink" data-source="link">🔗 Pautan (Link)</button>
+                                <button type="button" class="source-type-btn" id="btnSourceFile" data-source="file">📎 Fail PDF / PNG</button>
+                            </div>
+
+                            <div id="sourceLinkGroup">
+                                <input type="url" id="inputLink" class="form-control" placeholder="https://youtube.com/... atau pautan PDF/Kuiz">
+                            </div>
+
+                            <div id="sourceFileGroup" style="display:none;">
+                                <label class="file-upload-zone" id="materialFileUploadZone" for="inputMaterialFile">
+                                    <input type="file" id="inputMaterialFile" accept=".pdf,application/pdf,.png,image/png">
+                                    <span style="font-size:1.45rem;">📄</span>
+                                    <span class="file-upload-title">Klik atau seret fail PDF / PNG ke sini</span>
+                                    <span class="file-upload-hint">Menyokong fail PDF dan imej PNG sahaja (maksimum 700 KB untuk segerak segera; gunakan Link untuk fail lebih besar)</span>
+                                </label>
+                                <div class="file-name-tag" id="materialFileNameTag">
+                                    <span id="materialFileNameText" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+                                    <button type="button" class="btn-clear-img" id="btnClearMaterialFile">✕ Buang</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputImageFile">Muat Naik Gambar Kulit (Format Gambar Sahaja)</label>
+                            <input type="hidden" id="inputImage">
+                            <label class="file-upload-zone" id="fileUploadZone" for="inputImageFile">
+                                <input type="file" id="inputImageFile" accept="image/png, image/jpeg, image/jpg, image/webp, image/gif">
+                                <span style="font-size:1.5rem;">🖼️</span>
+                                <span class="file-upload-title">Klik atau seret fail gambar ke sini</span>
+                                <span class="file-upload-hint">Menyokong format PNG, JPG, JPEG, WEBP &amp; GIF sahaja</span>
+                            </label>
+                            <div class="file-name-tag" id="fileNameTag">
+                                <span id="fileNameText" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+                                <button type="button" class="btn-clear-img" id="btnClearImg">✕ Buang</button>
+                            </div>
+                            <div class="img-preview-box" id="imgPreviewBox">
+                                <span id="imgPreviewPlaceholder">Pratonton gambar yang dimuat naik akan muncul di sini</span>
+                                <img id="imgPreviewEl" alt="Pratonton gambar bahan">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputDesc">Huraian Ringkas (Pilihan)</label>
+                            <textarea id="inputDesc" class="form-control" rows="2" placeholder="Penerangan ringkas tentang bahan pembelajaran ini..."></textarea>
+                        </div>
+
+                        <div style="display:flex; gap:10px;">
+                            <button type="submit" class="btn btn-primary" style="flex:1;" id="btnSubmitMaterial">
+                                💾 Simpan ke Draf
+                            </button>
+                            <button type="button" class="btn btn-outline" id="btnCancelEdit" style="display:none;">
+                                Batal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Senarai Bahan Admin (Draf Semasa) -->
+                <div>
+                    <div class="glass-card" style="padding:18px 20px; margin-bottom:18px;">
+                        <div class="admin-list-header">
+                            <h3 class="section-heading" style="margin:0;">📂 Senarai Bahan (Draf Semasa)</h3>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <select id="adminFilterDarjah" class="form-control" style="width:auto; padding:8px 12px;">
+                                    <option value="all">Semua Darjah</option>
+                                    <option value="darjah1">Darjah 1</option>
+                                    <option value="darjah2">Darjah 2</option>
+                                    <option value="darjah3">Darjah 3</option>
+                                    <option value="darjah4">Darjah 4</option>
+                                    <option value="darjah5">Darjah 5</option>
+                                    <option value="darjah6">Darjah 6</option>
+                                    <option value="darjahkhas">Darjah Khas</option>
+                                </select>
+                                <select id="adminFilterCategory" class="form-control" style="width:auto; padding:8px 12px;">
+                                    <option value="all">Semua Bahagian</option>
+                                    <option value="video">🎬 Video</option>
+                                    <option value="kuiz">🧩 Kuiz</option>
+                                    <option value="nota">📖 Nota</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p style="font-size:0.84rem; color:var(--text-muted);">
+                            Anda boleh menyunting atau memadam bahan di bawah. Ingat untuk menekan <strong>🚀 Publish Perubahan</strong> selepas selesai mengemaskini.
+                        </p>
+                    </div>
+
+                    <div class="materials-grid" id="adminMaterialsGrid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         MODAL KATA LALUAN ADMIN (ppidbp123)
+         ========================================================= -->
+    <div class="modal-overlay" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-box" id="authModalBox">
+            <div class="modal-icon">🔐</div>
+            <h2 id="authModalTitle">Log Masuk Admin</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">
+                Sila masukkan kata laluan pentadbir PPID Batu Pahat untuk mengurus bahan digital.
+            </p>
+            <div class="password-wrap">
+                <input type="password" id="adminPasswordInput" class="form-control" placeholder="Masukkan kata laluan...">
+                <button type="button" class="toggle-pw" id="btnTogglePw" title="Tunjuk/Sembunyi Kata Laluan">👁️</button>
+            </div>
+            <div class="error-msg" id="authErrorMsg"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btnCloseAuthModal">Batal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmAuth">Masuk Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL PENGESAHAN PADAM BAHAN
+         ========================================================= -->
+    <div class="modal-overlay" id="deleteConfirmModal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-icon" style="background:linear-gradient(135deg,#ef4444,#f97316);">🗑️</div>
+            <h2>Padam Bahan Ini?</h2>
+            <p id="deleteConfirmText" style="color:var(--text-muted); font-size:0.9rem; margin:10px 0 20px;">
+                Bahan ini akan dibuang daripada senarai draf anda.
+            </p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btnCancelDelete">Batal</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmDelete">Ya, Padam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL PREVIEW TERUS (VIDEO & NOTA) + SKRIN PENUH
+         ========================================================= -->
+    <div class="modal-overlay" id="materialPreviewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+        <div class="preview-modal-box" id="previewModalBox">
+            <div class="preview-header">
+                <div class="preview-title-wrap">
+                    <span class="badge-tag" id="previewCategoryBadge">🎬 Video</span>
+                    <h3 id="previewModalTitle">Pratonton Bahan</h3>
+                </div>
+                <div class="preview-toolbar">
+                    <button type="button" class="btn-preview-action" id="btnToggleFullscreen">⛶ Skrin Penuh</button>
+                    <a class="btn-preview-action" id="btnOpenExternal" href="#" target="_blank" rel="noopener noreferrer">🔗 Buka Tab Baru</a>
+                    <button type="button" class="btn-preview-action btn-preview-close" id="btnClosePreviewModal">✕ Tutup</button>
+                </div>
+            </div>
+            <div class="preview-body" id="previewContentArea"></div>
+            <div class="preview-note-bar" id="previewNoteBar">
+                Tip: Klik <strong>⛶ Skrin Penuh</strong> untuk paparan maksimum. Jika pautan luar tidak terpapar, klik <strong>🔗 Buka Tab Baru</strong>.
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MASKOT ROBOT INTERAKTIF YANG BERGERAK (ROBO-PPID)
+         ========================================================= -->
+    <div class="robot-stage" aria-label="Maskot Robot Bergerak PPID">
+        <div class="robot-walker" id="roboWalker" title="Klik Robo-PPID untuk bercakap!">
+            <div class="robot-speech" id="roboSpeech">Hai! Saya Robo-PPID 🤖 Jom belajar!</div>
+            <div class="robot-svg-wrap">
+                <svg class="robot-svg" viewBox="0 0 90 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="roboBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#6366f1"/>
+                            <stop offset="100%" stop-color="#ec4899"/>
+                        </linearGradient>
+                        <linearGradient id="roboHeadGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#e0e7ff"/>
+                        </linearGradient>
+                        <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#facc15"/>
+                            <stop offset="100%" stop-color="#f97316"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path class="robot-thruster" d="M37 83 Q45 99 53 83 Z" fill="url(#flameGrad)"/>
+                    <line x1="45" y1="18" x2="45" y2="8" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle class="robot-antenna-light" cx="45" cy="7" r="5" fill="#38bdf8"/>
+                    <rect x="13" y="27" width="7" height="14" rx="3.5" fill="#818cf8"/>
+                    <rect x="70" y="27" width="7" height="14" rx="3.5" fill="#818cf8"/>
+                    <rect x="18" y="17" width="54" height="34" rx="14" fill="url(#roboHeadGrad)" stroke="#6366f1" stroke-width="2.5"/>
+                    <rect x="24" y="23" width="42" height="22" rx="9" fill="#1e293b"/>
+                    <circle class="robot-eye" cx="35" cy="33" r="4.2" fill="#38bdf8"/>
+                    <circle class="robot-eye" cx="55" cy="33" r="4.2" fill="#38bdf8"/>
+                    <path d="M39 39 Q45 43.5 51 39" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="12" y="54" width="11" height="22" rx="5.5" fill="#818cf8" transform="rotate(14 17 54)"/>
+                    <g class="robot-arm-right">
+                        <rect x="67" y="52" width="11" height="22" rx="5.5" fill="#f472b6" transform="rotate(-24 72 54)"/>
+                    </g>
+                    <rect x="24" y="53" width="42" height="30" rx="13" fill="url(#roboBodyGrad)"/>
+                    <rect x="34" y="61" width="22" height="12" rx="6" fill="rgba(255,255,255,0.28)"/>
+                    <circle cx="40" cy="67" r="2.5" fill="#fde047"/>
+                    <circle cx="45" cy="67" r="2.5" fill="#4ade80"/>
+                    <circle cx="50" cy="67" r="2.5" fill="#38bdf8"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-controls">
+        <button class="music-toggle-btn" id="btnToggleMusic" title="Mainkan atau Hentikan Muzik Latar Pendidikan">
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="musicBtnLabel">🎵 Muzik: OFF</span>
+        </button>
+        <button class="robot-toggle-btn" id="btnToggleRobotMove">🤖 Henti Gerak Robot</button>
+    </div>
+
+    <!-- =========================================================
+         LOGIK JAVASCRIPT VANILLA LENGKAP + SEGERAK MASA NYATA
+         ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        (function () {
+            'use strict';
+
+            /* ---------------------------------------------------------
+               1. KONFIGURASI & DATA ASAS
+               --------------------------------------------------------- */
+            const ADMIN_PASSWORD = 'ppidbp123';
+            const DEFAULT_LOGO_SRC = 'MEDIA-removebg-preview_2.png';
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'ppid-batu-pahat-bbm';
+
+            const DARJAH_LIST = [
+                { id: 'darjah1', label: 'Darjah 1', emoji: '🌱', cls: 'd-1' },
+                { id: 'darjah2', label: 'Darjah 2', emoji: '🌼', cls: 'd-2' },
+                { id: 'darjah3', label: 'Darjah 3', emoji: '🚀', cls: 'd-3' },
+                { id: 'darjah4', label: 'Darjah 4', emoji: '🌈', cls: 'd-4' },
+                { id: 'darjah5', label: 'Darjah 5', emoji: '⭐', cls: 'd-5' },
+                { id: 'darjah6', label: 'Darjah 6', emoji: '🏆', cls: 'd-6' },
+                { id: 'darjahkhas', label: 'Darjah Khas', emoji: '👑', cls: 'd-khas' }
+            ];
+
+            const CATEGORY_META = {
+                video: { label: '🎬 Video', badgeCls: 'badge-video', actionText: '▶️ Preview Video' },
+                kuiz: { label: '🧩 Kuiz', badgeCls: 'badge-kuiz', actionText: '🎯 Mula Kuiz' },
+                nota: { label: '📖 Nota', badgeCls: 'badge-nota', actionText: '👁️ Preview Nota' }
+            };
+
+            const PRESET_IMAGES = {
+                video: 'https://placehold.co/600x360/ff4b5c/ffffff?text=VIDEO+PEMBELAJARAN+PPID',
+                kuiz: 'https://placehold.co/600x360/7c3aed/ffffff?text=KUIZ+INTERAKTIF+PPID',
+                nota: 'https://placehold.co/600x360/059669/ffffff?text=NOTA+DIGITAL+PPID'
+            };
+
+            /* __PPID_DATA_START__ */
+            const EMBEDDED_DATA_VERSION = 1;
+            const EMBEDDED_LAST_PUB = '';
+            const EMBEDDED_CUSTOM_LOGO = '';
+            const DEFAULT_MATERIALS = [
+                {
+                    id: 'm1',
+                    darjah: 'darjah1',
+                    category: 'video',
+                    title: 'Mari Mengenal Huruf Jawi Asas',
+                    sourceType: 'link',
+                    link: 'https://www.youtube.com/results?search_query=belajar+huruf+jawi+darjah+1',
+                    image: 'https://placehold.co/600x360/ff5f6d/ffffff?text=Video+Huruf+Jawi+D1',
+                    desc: 'Video animasi ceria untuk mengenal dan menyebut huruf-huruf Jawi bagi murid Darjah 1.',
+                    orderIndex: 1
+                },
+                {
+                    id: 'm2',
+                    darjah: 'darjah1',
+                    category: 'kuiz',
+                    title: 'Kuiz Pantas: Rukun Islam & Iman',
+                    sourceType: 'link',
+                    link: 'https://quizizz.com/',
+                    image: 'https://placehold.co/600x360/8b5cf6/ffffff?text=Kuiz+Rukun+Islam+D1',
+                    desc: 'Uji kefahaman asas Rukun Islam dan Rukun Iman melalui soalan bergambar.',
+                    orderIndex: 2
+                },
+                {
+                    id: 'm3',
+                    darjah: 'darjah1',
+                    category: 'nota',
+                    title: 'Nota Bergambar: Adab Terhadap Ibu Bapa',
+                    sourceType: 'link',
+                    link: 'https://www.moe.gov.my/',
+                    image: 'https://placehold.co/600x360/10b981/ffffff?text=Nota+Adab+D1',
+                    desc: 'Nota ringkas dan berwarna-warni mengenai adab mulia bersama keluarga.',
+                    orderIndex: 3
+                },
+                {
+                    id: 'm4',
+                    darjah: 'darjah2',
+                    category: 'video',
+                    title: 'Tatacara Berwuduk Dengan Sempurna',
+                    sourceType: 'link',
+                    link: 'https://www.youtube.com/results?search_query=cara+berwuduk+kanak+kanak',
+                    image: 'https://placehold.co/600x360/f97316/ffffff?text=Video+Wuduk+D2',
+                    desc: 'Panduan langkah demi langkah mengambil wuduk mengikut tertib.',
+                    orderIndex: 4
+                },
+                {
+                    id: 'm5',
+                    darjah: 'darjah3',
+                    category: 'kuiz',
+                    title: 'Kuiz Sirah: Kelahiran Nabi Muhammad SAW',
+                    sourceType: 'link',
+                    link: 'https://wordwall.net/',
+                    image: 'https://placehold.co/600x360/0ea5e9/ffffff?text=Kuiz+Sirah+D3',
+                    desc: 'Aktiviti permainan kuiz interaktif tentang kisah sirah junjungan mulia.',
+                    orderIndex: 5
+                },
+                {
+                    id: 'm6',
+                    darjah: 'darjah4',
+                    category: 'nota',
+                    title: 'Nota Padat: Hukum Tajwid Asas',
+                    sourceType: 'link',
+                    link: 'https://www.moe.gov.my/',
+                    image: 'https://placehold.co/600x360/6366f1/ffffff?text=Nota+Tajwid+D4',
+                    desc: 'Ringkasan hukum Nun Sakinah dan Tanwin beserta contoh bacaan.',
+                    orderIndex: 6
+                },
+                {
+                    id: 'm7',
+                    darjah: 'darjah5',
+                    category: 'video',
+                    title: 'Ibadat: Solat Berjemaah & Kelebihannya',
+                    sourceType: 'link',
+                    link: 'https://www.youtube.com/results?search_query=solat+berjemaah+pendidikan+islam',
+                    image: 'https://placehold.co/600x360/ec4899/ffffff?text=Video+Solat+Jemaah+D5',
+                    desc: 'Penerangan kedudukan imam dan makmum serta fadhilat solat berjemaah.',
+                    orderIndex: 7
+                },
+                {
+                    id: 'm8',
+                    darjah: 'darjah6',
+                    category: 'kuiz',
+                    title: 'Latih Tubi Pecutan Akhir Darjah 6',
+                    sourceType: 'link',
+                    link: 'https://quizizz.com/',
+                    image: 'https://placehold.co/600x360/f43f5e/ffffff?text=Kuiz+Pecutan+D6',
+                    desc: 'Set soalan ulang kaji menyeluruh sebagai persediaan penilaian.',
+                    orderIndex: 8
+                },
+                {
+                    id: 'm9',
+                    darjah: 'darjahkhas',
+                    category: 'nota',
+                    title: 'Nota Lengkap Munakahat & Muamalat',
+                    sourceType: 'link',
+                    link: 'https://www.moe.gov.my/',
+                    image: 'https://placehold.co/600x360/7c3aed/ffffff?text=Nota+Darjah+Khas',
+                    desc: 'Rujukan pantas sukatan pelajaran utama bagi calon Darjah Khas Johor.',
+                    orderIndex: 9
+                }
+            ];
+            /* __PPID_DATA_END__ */
+
+            /* ---------------------------------------------------------
+               2. PENGURUSAN KEADAAN (STATE) & SEGERAK MASA NYATA (REAL-TIME)
+               --------------------------------------------------------- */
+            let publishedMaterials = JSON.parse(JSON.stringify(DEFAULT_MATERIALS));
+            let draftMaterials = JSON.parse(JSON.stringify(DEFAULT_MATERIALS));
+            let publishedCustomLogo = EMBEDDED_CUSTOM_LOGO || '';
+            let draftCustomLogo = EMBEDDED_CUSTOM_LOGO || '';
+            let lastPublishedText = EMBEDDED_LAST_PUB || '';
+            let currentDataVersion = EMBEDDED_DATA_VERSION;
+            let currentView = 'landing';
+
+            let currentStudentDarjah = 'darjah1';
+            let currentStudentCategory = 'video';
+            let pendingDeleteId = null;
+            let activePreviewBlobUrl = null;
+
+            // Pemboleh ubah sambungan storan awan masa nyata
+            let db = null;
+            let auth = null;
+            let currentUser = null;
+            let realtimeReady = false;
+            let cloudInitialized = false;
+            let isFirstSnapshot = true;
+            let unsubMaterials = null;
+            let unsubSettings = null;
+            let latestCloudMaterials = null;
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getDarjahLabel(id) {
+                const found = DARJAH_LIST.find(d => d.id === id);
+                return found ? found.label : id;
+            }
+
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(30px)';
+                    toast.style.transition = 'all 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3600);
+            }
+
+            function updateLiveBadges(statusText, isOnline) {
+                const adminBadge = document.getElementById('cloudSyncStatusBadge');
+                const studentBadge = document.getElementById('studentLiveBadge');
+                if (adminBadge) {
+                    adminBadge.textContent = statusText;
+                    adminBadge.classList.toggle('offline', !isOnline);
+                }
+                if (studentBadge) {
+                    studentBadge.textContent = isOnline ? '🟢 Segerak Langsung' : '⚪ Mod Tempatan';
+                    studentBadge.classList.toggle('offline', !isOnline);
+                }
+            }
+
+            function sortMaterialsInMemory(list) {
+                return [...list].sort((a, b) => {
+                    const idxA = typeof a.orderIndex === 'number' ? a.orderIndex : 999999;
+                    const idxB = typeof b.orderIndex === 'number' ? b.orderIndex : 999999;
+                    return idxA - idxB;
+                });
+            }
+
+            function hasUnpublishedChanges() {
+                const matChanged = JSON.stringify(draftMaterials) !== JSON.stringify(publishedMaterials);
+                const logoChanged = draftCustomLogo !== publishedCustomLogo;
+                return matChanged || logoChanged;
+            }
+
+            function updatePublishBanner() {
+                const banner = document.getElementById('publishBanner');
+                const titleEl = document.getElementById('publishStatusTitle');
+                const descEl = document.getElementById('publishStatusDesc');
+                const btnPublish = document.getElementById('btnPublishChanges');
+
+                if (hasUnpublishedChanges()) {
+                    banner.classList.add('pending');
+                    btnPublish.classList.add('has-changes');
+                    titleEl.textContent = '⚠️ Terdapat perubahan baharu yang belum dipublish!';
+                    descEl.textContent = 'Klik "🚀 Publish Perubahan" sekarang supaya semua murid di pelayar lain terus menerima bahan terkini secara serta-merta.';
+                } else {
+                    banner.classList.remove('pending');
+                    btnPublish.classList.remove('has-changes');
+                    titleEl.textContent = '✅ Semua bahan telah dipublish kepada murid';
+                    descEl.textContent = lastPublishedText
+                        ? `Kali terakhir dipublish: ${lastPublishedText}`
+                        : 'Sebarang penambahan, suntingan atau pemadaman akan dikemaskini secara serta-merta selepas anda klik Publish.';
+                }
+            }
+
+            function applyLiveUpdateToUI(notifyStudent = false) {
+                applyDashboardLogo(currentView === 'admin' ? draftCustomLogo : publishedCustomLogo);
+                updateLandingStats();
+                renderStudentMaterials();
+                renderAdminMaterials();
+                updatePublishBanner();
+
+                if (notifyStudent && currentView !== 'admin') {
+                    showToast('✨ Bahan terkini baru sahaja dikemaskini oleh Admin!', 'success');
+                    roboSay('Wah! Ada bahan baharu baru sahaja dipublish oleh Admin! 🎉');
+                }
+            }
+
+            // Sambungan Automatik Masa Nyata Merentas Pelayar & Peranti
+            async function initRealtimeSync() {
+                try {
+                    if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                        updateLiveBadges('💾 Mod Sesi Tempatan', false);
+                        return;
+                    }
+
+                    const firebaseConfig = typeof __firebase_config === 'string'
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    // Pengesahan sebelum sebarang capaian data (WAJIB)
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    currentUser = auth.currentUser;
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                    });
+
+                    if (!currentUser) {
+                        updateLiveBadges('⚠️ Pengesahan sesi gagal — Mod tempatan aktif', false);
+                        return;
+                    }
+
+                    realtimeReady = true;
+                    startRealtimeListeners();
+                } catch (err) {
+                    console.error('Ralat memulakan segerak masa nyata:', err);
+                    updateLiveBadges('⚠️ Segerak masa nyata tidak tersedia — Mod tempatan aktif', false);
+                }
+            }
+
+            function startRealtimeListeners() {
+                if (!db || !currentUser) return;
+
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'main');
+                const materialsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'published_materials');
+
+                // 1. Pendengar masa nyata untuk senarai bahan yang dipublish
+                if (unsubMaterials) unsubMaterials();
+                unsubMaterials = onSnapshot(
+                    materialsColRef,
+                    (snapshot) => {
+                        const items = [];
+                        snapshot.forEach((docSnap) => {
+                            const data = docSnap.data();
+                            if (data && data.category !== 'peperiksaan') {
+                                items.push({ ...data, id: docSnap.id });
+                            }
+                        });
+                        latestCloudMaterials = sortMaterialsInMemory(items);
+
+                        if (cloudInitialized) {
+                            const hadLocalDraftEdits = hasUnpublishedChanges();
+                            publishedMaterials = JSON.parse(JSON.stringify(latestCloudMaterials));
+                            if (!hadLocalDraftEdits) {
+                                draftMaterials = JSON.parse(JSON.stringify(publishedMaterials));
+                            }
+                            applyLiveUpdateToUI(!isFirstSnapshot);
+                        }
+                    },
+                    (error) => {
+                        console.error('Ralat pendengar bahan masa nyata:', error);
+                        updateLiveBadges('⚠️ Gangguan sambungan segerak masa nyata', false);
+                    }
+                );
+
+                // 2. Pendengar masa nyata untuk status publish & logo dashboard
+                if (unsubSettings) unsubSettings();
+                unsubSettings = onSnapshot(
+                    settingsRef,
+                    (docSnap) => {
+                        const prevVersion = currentDataVersion;
+                        if (docSnap.exists()) {
+                            const settings = docSnap.data();
+                            cloudInitialized = Boolean(settings.initialized);
+                            if (settings.lastPublished) lastPublishedText = settings.lastPublished;
+                            if (typeof settings.version === 'number') currentDataVersion = settings.version;
+
+                            const hadLocalDraftEdits = hasUnpublishedChanges();
+                            if (typeof settings.customLogo === 'string') {
+                                publishedCustomLogo = settings.customLogo;
+                                if (!hadLocalDraftEdits) {
+                                    draftCustomLogo = publishedCustomLogo;
+                                }
+                            }
+
+                            if (cloudInitialized && Array.isArray(latestCloudMaterials)) {
+                                publishedMaterials = JSON.parse(JSON.stringify(latestCloudMaterials));
+                                if (!hadLocalDraftEdits) {
+                                    draftMaterials = JSON.parse(JSON.stringify(publishedMaterials));
+                                }
+                            }
+
+                            const isNewRemotePublish = !isFirstSnapshot && currentDataVersion > prevVersion;
+                            applyLiveUpdateToUI(isNewRemotePublish);
+                        } else {
+                            // Belum pernah dipublish ke storan awan — papar data lalai
+                            cloudInitialized = false;
+                            applyLiveUpdateToUI(false);
+                        }
+
+                        isFirstSnapshot = false;
+                        updateLiveBadges('🟢 Segerak Masa Nyata Aktif — Kemaskini serta-merta di semua pelayar', true);
+                    },
+                    (error) => {
+                        console.error('Ralat pendengar tetapan masa nyata:', error);
+                        updateLiveBadges('⚠️ Gangguan sambungan segerak masa nyata', false);
+                    }
+                );
+            }
+
+            async function manualRefreshFromCloud() {
+                if (!db || !currentUser) {
+                    applyLiveUpdateToUI(false);
+                    showToast('ℹ️ Paparan telah dikemaskini.', 'info');
+                    return;
+                }
+                try {
+                    const materialsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'published_materials');
+                    const snap = await getDocs(materialsColRef);
+                    if (cloudInitialized) {
+                        const items = [];
+                        snap.forEach((d) => {
+                            const data = d.data();
+                            if (data && data.category !== 'peperiksaan') {
+                                items.push({ ...data, id: d.id });
+                            }
+                        });
+                        publishedMaterials = sortMaterialsInMemory(items);
+                        applyLiveUpdateToUI(false);
+                    }
+                    showToast('🔄 Data terkini telah disegerakkan!', 'success');
+                } catch (err) {
+                    console.error('Ralat muat semula:', err);
+                    showToast('⚠️ Gagal menyemak kemaskini buat masa ini.', 'warn');
+                }
+            }
+
+            async function publishChanges() {
+                const btnPublish = document.getElementById('btnPublishChanges');
+                const originalLabel = btnPublish.textContent;
+                btnPublish.disabled = true;
+                btnPublish.textContent = '⏳ Sedang Publish...';
+
+                try {
+                    const versionStamp = Date.now();
+                    const lastPubTime = new Date().toLocaleString('ms-MY');
+
+                    // Tetapkan indeks susunan supaya susunan terkini kekal sama di semua pelayar
+                    const normalizedMaterials = draftMaterials.map((item, idx) => ({
+                        ...item,
+                        orderIndex: idx
+                    }));
+
+                    if (realtimeReady && db && currentUser) {
+                        const materialsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'published_materials');
+                        const existingSnap = await getDocs(materialsColRef);
+                        const newIds = new Set(normalizedMaterials.map(m => m.id));
+
+                        // Padam bahan yang telah dibuang oleh Admin
+                        const deletePromises = [];
+                        existingSnap.forEach((docSnap) => {
+                            if (!newIds.has(docSnap.id)) {
+                                deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'published_materials', docSnap.id)));
+                            }
+                        });
+                        await Promise.all(deletePromises);
+
+                        // Simpan / kemaskini semua bahan terkini
+                        const writePromises = normalizedMaterials.map((item) =>
+                            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'published_materials', item.id), item)
+                        );
+                        await Promise.all(writePromises);
+
+                        // Kemaskini tetapan & versi publish (mencetuskan kemaskini serta-merta pada semua pelayar Murid!)
+                        const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'main');
+                        await setDoc(settingsRef, {
+                            initialized: true,
+                            version: versionStamp,
+                            lastPublished: lastPubTime,
+                            customLogo: draftCustomLogo || ''
+                        });
+
+                        cloudInitialized = true;
+                    }
+
+                    draftMaterials = JSON.parse(JSON.stringify(normalizedMaterials));
+                    publishedMaterials = JSON.parse(JSON.stringify(normalizedMaterials));
+                    publishedCustomLogo = draftCustomLogo;
+                    lastPublishedText = lastPubTime;
+                    currentDataVersion = versionStamp;
+
+                    applyLiveUpdateToUI(false);
+
+                    if (realtimeReady) {
+                        showToast('🚀 Berjaya Publish! Semua pelayar Murid telah dikemaskini secara serta-merta.', 'success');
+                        roboSay('Hebat! Semua pelayar Murid terus dapat bahan baharu secara serta-merta! ⚡🎉');
+                    } else {
+                        showToast('🚀 Berjaya Publish! Data terkini telah dikemaskini.', 'success');
+                        roboSay('Yeay! Bahan baharu telah dipublish! 🎉');
+                    }
+                } catch (err) {
+                    console.error('Ralat publish:', err);
+                    showToast('⚠️ Gagal publish. Jika anda memuat naik fail PDF/PNG yang terlalu besar, cuba saiz bawah 700 KB atau guna Pautan (Link).', 'warn');
+                } finally {
+                    btnPublish.disabled = false;
+                    btnPublish.textContent = originalLabel;
+                }
+            }
+
+            /* ---------------------------------------------------------
+               3. PENGURUSAN LOGO DASHBOARD (BOLEH DIUBAH OLEH ADMIN)
+               --------------------------------------------------------- */
+            function applyDashboardLogo(logoDataUrl) {
+                const src = logoDataUrl || DEFAULT_LOGO_SRC;
+                const pairs = [
+                    { imgId: 'heroLogoImg', fbId: 'heroLogoFallback' },
+                    { imgId: 'studentBrandLogoImg', fbId: 'studentBrandLogoFallback' },
+                    { imgId: 'adminBrandLogoImg', fbId: 'adminBrandLogoFallback' },
+                    { imgId: 'adminLogoPreviewImg', fbId: 'adminLogoPreviewFallback' }
+                ];
+
+                pairs.forEach(({ imgId, fbId }) => {
+                    const img = document.getElementById(imgId);
+                    const fb = document.getElementById(fbId);
+                    if (!img) return;
+                    if (fb) fb.style.display = 'none';
+                    img.style.display = '';
+                    img.src = src;
+                });
+
+                const btnReset = document.getElementById('btnResetDashboardLogo');
+                if (btnReset) {
+                    btnReset.style.display = logoDataUrl ? 'inline-flex' : 'none';
+                }
+            }
+
+            function compressImageFile(file, maxW = 720, quality = 0.82, preservePng = false) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > maxW) {
+                                h = Math.round((h * maxW) / w);
+                                w = maxW;
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            const outType = preservePng ? 'image/png' : 'image/jpeg';
+                            resolve(canvas.toDataURL(outType, quality));
+                        };
+                        img.onerror = reject;
+                        img.src = e.target.result;
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            /* ---------------------------------------------------------
+               4. NAVIGASI PAPARAN & STATISTIK HADAPAN
+               --------------------------------------------------------- */
+            function switchView(target) {
+                currentView = target;
+                document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+                if (target === 'landing') {
+                    document.getElementById('viewLanding').classList.add('active');
+                    applyDashboardLogo(publishedCustomLogo);
+                    updateLandingStats();
+                } else if (target === 'student') {
+                    document.getElementById('viewStudent').classList.add('active');
+                    applyDashboardLogo(publishedCustomLogo);
+                    renderStudentDarjahButtons();
+                    renderStudentMaterials();
+                } else if (target === 'admin') {
+                    document.getElementById('viewAdmin').classList.add('active');
+                    applyDashboardLogo(draftCustomLogo);
+                    updatePublishBanner();
+                    renderAdminMaterials();
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function updateLandingStats() {
+                const el = document.getElementById('statTotalMaterials');
+                if (el) el.textContent = publishedMaterials.length;
+            }
+
+            /* ---------------------------------------------------------
+               5. PORTAL MURID (DARJAH 1-KHAS, VIDEO/KUIZ/NOTA)
+               --------------------------------------------------------- */
+            function renderStudentDarjahButtons() {
+                const container = document.getElementById('studentDarjahSelector');
+                container.innerHTML = '';
+                DARJAH_LIST.forEach(d => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `darjah-btn ${d.cls} ${currentStudentDarjah === d.id ? 'active' : ''}`;
+                    btn.innerHTML = `<span class="d-emoji">${d.emoji}</span><span>${d.label}</span>`;
+                    btn.addEventListener('click', () => {
+                        currentStudentDarjah = d.id;
+                        renderStudentDarjahButtons();
+                        renderStudentMaterials();
+                        roboSay(`Jom teroka bahan ${d.label}! ${d.emoji}`);
+                    });
+                    container.appendChild(btn);
+                });
+            }
+
+            function renderStudentMaterials() {
+                const grid = document.getElementById('studentMaterialsGrid');
+                const query = (document.getElementById('studentSearchInput').value || '').trim().toLowerCase();
+
+                const darjahItems = publishedMaterials.filter(m => m.darjah === currentStudentDarjah);
+                document.getElementById('countVideo').textContent = darjahItems.filter(m => m.category === 'video').length;
+                document.getElementById('countKuiz').textContent = darjahItems.filter(m => m.category === 'kuiz').length;
+                document.getElementById('countNota').textContent = darjahItems.filter(m => m.category === 'nota').length;
+
+                const filtered = darjahItems.filter(m => {
+                    const matchCat = m.category === currentStudentCategory;
+                    const matchText = !query ||
+                        (m.title || '').toLowerCase().includes(query) ||
+                        (m.desc || '').toLowerCase().includes(query);
+                    return matchCat && matchText;
+                });
+
+                grid.innerHTML = '';
+                if (filtered.length === 0) {
+                    const meta = CATEGORY_META[currentStudentCategory];
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <h3>Tiada bahan ${meta.label} ditemui</h3>
+                            <p style="color:var(--text-muted); margin-top:6px;">
+                                Belum ada bahan untuk <strong>${getDarjahLabel(currentStudentDarjah)}</strong> dalam bahagian ini buat masa sekarang.
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filtered.forEach(item => {
+                    const meta = CATEGORY_META[item.category] || CATEGORY_META.nota;
+                    const thumbSrc = item.image || PRESET_IMAGES[item.category] || PRESET_IMAGES.nota;
+                    const isFile = item.sourceType === 'file' && item.fileData;
+                    const sourceBadge = isFile
+                        ? (item.fileType === 'application/pdf' ? '📄 Fail PDF' : '🖼️ Imej PNG')
+                        : '🔗 Pautan Digital';
+
+                    const card = document.createElement('article');
+                    card.className = 'material-card';
+                    card.innerHTML = `
+                        <div class="card-thumb-wrap">
+                            <img class="card-thumb" src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(item.title)}" onerror="this.src='${PRESET_IMAGES[item.category] || PRESET_IMAGES.nota}'">
+                            <div class="card-badges">
+                                <span class="badge-tag ${meta.badgeCls}">${meta.label}</span>
+                                <span class="badge-tag badge-darjah">${escapeHtml(getDarjahLabel(item.darjah))}</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-source-pill">${sourceBadge}</span>
+                            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                            <p class="card-desc">${escapeHtml(item.desc || 'Klik butang di bawah untuk mengakses bahan pembelajaran digital ini.')}</p>
+                            <div class="card-footer-actions">
+                                ${item.category === 'video' || item.category === 'nota' || isFile
+                                    ? `<button type="button" class="btn btn-primary btn-open-preview">${meta.actionText}</button>`
+                                    : `<a class="btn btn-primary" href="${escapeHtml(item.link || '#')}" target="_blank" rel="noopener noreferrer">${meta.actionText}</a>`
+                                }
+                            </div>
+                        </div>
+                    `;
+
+                    const previewBtn = card.querySelector('.btn-open-preview');
+                    if (previewBtn) {
+                        previewBtn.addEventListener('click', () => openMaterialPreview(item));
+                    }
+
+                    grid.appendChild(card);
+                });
+            }
+
+            /* ---------------------------------------------------------
+               6. PREVIEW TERUS (VIDEO & NOTA) + SKRIN PENUH (FULLSCREEN)
+               --------------------------------------------------------- */
+            function getYouTubeEmbedUrl(url) {
+                try {
+                    const u = new URL(url);
+                    if (u.hostname.includes('youtu.be')) {
+                        const id = u.pathname.slice(1);
+                        return id ? `https://www.youtube.com/embed/${id}?rel=0` : null;
+                    }
+                    if (u.hostname.includes('youtube.com')) {
+                        if (u.pathname.startsWith('/embed/')) return url;
+                        if (u.pathname.startsWith('/shorts/')) {
+                            const id = u.pathname.split('/shorts/')[1].split('/')[0];
+                            return id ? `https://www.youtube.com/embed/${id}?rel=0` : null;
+                        }
+                        const id = u.searchParams.get('v');
+                        return id ? `https://www.youtube.com/embed/${id}?rel=0` : null;
+                    }
+                } catch (err) {
+                    return null;
+                }
+                return null;
+            }
+
+            function getGoogleDriveEmbedUrl(url) {
+                const match = String(url || '').match(/drive\.google\.com\/file\/d\/([^/]+)/);
+                if (match && match[1]) {
+                    return `https://drive.google.com/file/d/${match[1]}/preview`;
+                }
+                return null;
+            }
+
+            function dataUrlToBlobUrl(dataUrl) {
+                try {
+                    const parts = dataUrl.split(',');
+                    const mimeMatch = parts[0].match(/:(.*?);/);
+                    const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+                    const bstr = atob(parts[1]);
+                    let n = bstr.length;
+                    const u8arr = new Uint8Array(n);
+                    while (n--) u8arr[n] = bstr.charCodeAt(n);
+                    return URL.createObjectURL(new Blob([u8arr], { type: mime }));
+                } catch (err) {
+                    return dataUrl;
+                }
+            }
+
+            function openMaterialPreview(item) {
+                const modal = document.getElementById('materialPreviewModal');
+                const contentArea = document.getElementById('previewContentArea');
+                const titleEl = document.getElementById('previewModalTitle');
+                const badgeEl = document.getElementById('previewCategoryBadge');
+                const extBtn = document.getElementById('btnOpenExternal');
+
+                if (activePreviewBlobUrl) {
+                    URL.revokeObjectURL(activePreviewBlobUrl);
+                    activePreviewBlobUrl = null;
+                }
+
+                const meta = CATEGORY_META[item.category] || CATEGORY_META.nota;
+                badgeEl.className = `badge-tag ${meta.badgeCls}`;
+                badgeEl.textContent = meta.label;
+                titleEl.textContent = item.title || 'Pratonton Bahan';
+                contentArea.innerHTML = '';
+
+                const isFile = item.sourceType === 'file' && item.fileData;
+
+                if (isFile) {
+                    activePreviewBlobUrl = dataUrlToBlobUrl(item.fileData);
+                    extBtn.href = activePreviewBlobUrl;
+                    extBtn.style.display = 'inline-flex';
+
+                    if (item.fileType === 'application/pdf' || item.fileData.startsWith('data:application/pdf')) {
+                        const iframe = document.createElement('iframe');
+                        iframe.src = activePreviewBlobUrl;
+                        iframe.title = item.title;
+                        contentArea.appendChild(iframe);
+                    } else {
+                        const img = document.createElement('img');
+                        img.className = 'preview-full-img';
+                        img.src = item.fileData;
+                        img.alt = item.title;
+                        contentArea.appendChild(img);
+                    }
+                } else {
+                    const url = item.link || '';
+                    extBtn.href = url || '#';
+                    extBtn.style.display = url ? 'inline-flex' : 'none';
+
+                    const ytEmbed = getYouTubeEmbedUrl(url);
+                    const gdriveEmbed = getGoogleDriveEmbedUrl(url);
+
+                    if (ytEmbed) {
+                        const iframe = document.createElement('iframe');
+                        iframe.src = ytEmbed;
+                        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+                        iframe.allowFullscreen = true;
+                        contentArea.appendChild(iframe);
+                    } else if (gdriveEmbed) {
+                        const iframe = document.createElement('iframe');
+                        iframe.src = gdriveEmbed;
+                        iframe.allowFullscreen = true;
+                        contentArea.appendChild(iframe);
+                    } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+                        const video = document.createElement('video');
+                        video.src = url;
+                        video.controls = true;
+                        video.autoplay = true;
+                        contentArea.appendChild(video);
+                    } else if (/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url)) {
+                        const img = document.createElement('img');
+                        img.className = 'preview-full-img';
+                        img.src = url;
+                        img.alt = item.title;
+                        contentArea.appendChild(img);
+                    } else {
+                        const iframe = document.createElement('iframe');
+                        iframe.src = url;
+                        iframe.allowFullscreen = true;
+                        contentArea.appendChild(iframe);
+                    }
+                }
+
+                modal.classList.add('open');
+                updateFullscreenButtonLabel();
+            }
+
+            function closeMaterialPreview() {
+                const modal = document.getElementById('materialPreviewModal');
+                const box = document.getElementById('previewModalBox');
+                const contentArea = document.getElementById('previewContentArea');
+
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                box.classList.remove('pseudo-fullscreen');
+                modal.classList.remove('open');
+                contentArea.innerHTML = '';
+
+                if (activePreviewBlobUrl) {
+                    URL.revokeObjectURL(activePreviewBlobUrl);
+                    activePreviewBlobUrl = null;
+                }
+            }
+
+            function updateFullscreenButtonLabel() {
+                const btn = document.getElementById('btnToggleFullscreen');
+                const box = document.getElementById('previewModalBox');
+                const isFs = Boolean(document.fullscreenElement || box.classList.contains('pseudo-fullscreen'));
+                btn.textContent = isFs ? '🗗 Keluar Skrin Penuh' : '⛶ Skrin Penuh';
+            }
+
+            async function togglePreviewFullscreen() {
+                const box = document.getElementById('previewModalBox');
+                try {
+                    if (!document.fullscreenElement && !box.classList.contains('pseudo-fullscreen')) {
+                        if (box.requestFullscreen) {
+                            await box.requestFullscreen();
+                        } else {
+                            box.classList.add('pseudo-fullscreen');
+                        }
+                    } else {
+                        if (document.fullscreenElement && document.exitFullscreen) {
+                            await document.exitFullscreen();
+                        }
+                        box.classList.remove('pseudo-fullscreen');
+                    }
+                } catch (err) {
+                    box.classList.toggle('pseudo-fullscreen');
+                }
+                updateFullscreenButtonLabel();
+            }
+
+            document.addEventListener('fullscreenchange', updateFullscreenButtonLabel);
+
+            /* ---------------------------------------------------------
+               7. PANEL ADMIN (BORANG, MUAT NAIK GAMBAR/PDF/PNG, SENARAI)
+               --------------------------------------------------------- */
+            function setSourceType(type) {
+                document.getElementById('inputSourceType').value = type;
+                document.getElementById('btnSourceLink').classList.toggle('active', type === 'link');
+                document.getElementById('btnSourceFile').classList.toggle('active', type === 'file');
+                document.getElementById('sourceLinkGroup').style.display = type === 'link' ? 'block' : 'none';
+                document.getElementById('sourceFileGroup').style.display = type === 'file' ? 'block' : 'none';
+            }
+
+            function clearCoverImageUI() {
+                document.getElementById('inputImage').value = '';
+                document.getElementById('inputImageFile').value = '';
+                document.getElementById('fileNameTag').classList.remove('show');
+                document.getElementById('fileNameText').textContent = '';
+                document.getElementById('imgPreviewEl').style.display = 'none';
+                document.getElementById('imgPreviewEl').src = '';
+                document.getElementById('imgPreviewPlaceholder').style.display = 'inline';
+            }
+
+            function setCoverImagePreview(dataUrl, label = 'Gambar dimuat naik') {
+                document.getElementById('inputImage').value = dataUrl;
+                document.getElementById('fileNameText').textContent = label;
+                document.getElementById('fileNameTag').classList.add('show');
+                const imgEl = document.getElementById('imgPreviewEl');
+                imgEl.src = dataUrl;
+                imgEl.style.display = 'block';
+                document.getElementById('imgPreviewPlaceholder').style.display = 'none';
+            }
+
+            function clearMaterialFileUI() {
+                document.getElementById('inputMaterialData').value = '';
+                document.getElementById('inputMaterialFileName').value = '';
+                document.getElementById('inputMaterialFileType').value = '';
+                document.getElementById('inputMaterialFile').value = '';
+                document.getElementById('materialFileNameTag').classList.remove('show');
+                document.getElementById('materialFileNameText').textContent = '';
+            }
+
+            async function handleCoverImageUpload(file) {
+                if (!file) return;
+                const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif'];
+                if (!validTypes.includes(file.type)) {
+                    showToast('⚠️ Sila muat naik fail berformat gambar sahaja (PNG, JPG, WEBP, GIF).', 'warn');
+                    return;
+                }
+                try {
+                    const compressed = await compressImageFile(file, 720, 0.82, file.type === 'image/png');
+                    setCoverImagePreview(compressed, file.name);
+                    showToast('🖼️ Gambar kulit berjaya dimuat naik!', 'success');
+                } catch (err) {
+                    showToast('⚠️ Gagal memproses gambar.', 'warn');
+                }
+            }
+
+            function handleMaterialFileUpload(file) {
+                if (!file) return;
+                const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+                const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
+
+                if (!isPdf && !isPng) {
+                    showToast('⚠️ Sila muat naik fail PDF atau imej PNG sahaja.', 'warn');
+                    return;
+                }
+                if (file.size > 700 * 1024) {
+                    showToast('⚠️ Saiz fail melebihi 700 KB untuk segerak segera. Sila mampatkan fail atau guna Pautan (Google Drive).', 'warn');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    let dataUrl = e.target.result;
+                    if (isPng) {
+                        try {
+                            dataUrl = await compressImageFile(file, 960, 0.85, true);
+                        } catch (_) {}
+                    }
+                    document.getElementById('inputMaterialData').value = dataUrl;
+                    document.getElementById('inputMaterialFileName').value = file.name;
+                    document.getElementById('inputMaterialFileType').value = isPdf ? 'application/pdf' : 'image/png';
+                    document.getElementById('materialFileNameText').textContent = `${isPdf ? '📄' : '🖼️'} ${file.name}`;
+                    document.getElementById('materialFileNameTag').classList.add('show');
+
+                    // Jika imej PNG dimuat naik dan gambar kulit masih kosong, gunakan ia sebagai gambar kulit automatik
+                    if (isPng && !document.getElementById('inputImage').value) {
+                        setCoverImagePreview(dataUrl, `${file.name} (automatik)`);
+                    }
+                    showToast('📎 Fail bahan berjaya dimuat naik!', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function resetAdminForm() {
+                document.getElementById('adminMaterialForm').reset();
+                document.getElementById('editMaterialId').value = '';
+                document.getElementById('adminFormTitle').textContent = '➕ Tambah Bahan Baru';
+                document.getElementById('btnSubmitMaterial').textContent = '💾 Simpan ke Draf';
+                document.getElementById('btnCancelEdit').style.display = 'none';
+                setSourceType('link');
+                clearCoverImageUI();
+                clearMaterialFileUI();
+            }
+
+            function startEditMaterial(item) {
+                document.getElementById('editMaterialId').value = item.id;
+                document.getElementById('inputDarjah').value = item.darjah;
+                document.getElementById('inputCategory').value = item.category;
+                document.getElementById('inputTitle').value = item.title;
+                document.getElementById('inputDesc').value = item.desc || '';
+
+                if (item.sourceType === 'file' && item.fileData) {
+                    setSourceType('file');
+                    document.getElementById('inputMaterialData').value = item.fileData;
+                    document.getElementById('inputMaterialFileName').value = item.fileName || 'Fail Bahan';
+                    document.getElementById('inputMaterialFileType').value = item.fileType || 'application/pdf';
+                    document.getElementById('materialFileNameText').textContent = item.fileName || 'Fail Bahan';
+                    document.getElementById('materialFileNameTag').classList.add('show');
+                    document.getElementById('inputLink').value = '';
+                } else {
+                    setSourceType('link');
+                    clearMaterialFileUI();
+                    document.getElementById('inputLink').value = item.link || '';
+                }
+
+                if (item.image) {
+                    setCoverImagePreview(item.image, 'Gambar sedia ada');
+                } else {
+                    clearCoverImageUI();
+                }
+
+                document.getElementById('adminFormTitle').textContent = '✏️ Sunting Bahan';
+                document.getElementById('btnSubmitMaterial').textContent = '✅ Kemaskini Draf';
+                document.getElementById('btnCancelEdit').style.display = 'inline-flex';
+                window.scrollTo({ top: 180, behavior: 'smooth' });
+            }
+
+            function renderAdminMaterials() {
+                const grid = document.getElementById('adminMaterialsGrid');
+                const filterDarjah = document.getElementById('adminFilterDarjah').value;
+                const filterCat = document.getElementById('adminFilterCategory').value;
+
+                const filtered = draftMaterials.filter(m => {
+                    const matchD = filterDarjah === 'all' || m.darjah === filterDarjah;
+                    const matchC = filterCat === 'all' || m.category === filterCat;
+                    return matchD && matchC;
+                });
+
+                grid.innerHTML = '';
+                if (filtered.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">🗂️</div>
+                            <h3>Tiada bahan dalam tapisan ini</h3>
+                            <p style="color:var(--text-muted); margin-top:6px;">Tambah bahan baharu di borang sebelah kiri.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filtered.forEach(item => {
+                    const meta = CATEGORY_META[item.category] || CATEGORY_META.nota;
+                    const thumbSrc = item.image || PRESET_IMAGES[item.category] || PRESET_IMAGES.nota;
+                    const isFile = item.sourceType === 'file' && item.fileData;
+                    const sourceBadge = isFile
+                        ? (item.fileType === 'application/pdf' ? '📄 Fail PDF' : '🖼️ Imej PNG')
+                        : '🔗 Pautan Digital';
+
+                    const card = document.createElement('article');
+                    card.className = 'material-card';
+                    card.innerHTML = `
+                        <div class="card-thumb-wrap">
+                            <img class="card-thumb" src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(item.title)}" onerror="this.src='${PRESET_IMAGES[item.category] || PRESET_IMAGES.nota}'">
+                            <div class="card-badges">
+                                <span class="badge-tag ${meta.badgeCls}">${meta.label}</span>
+                                <span class="badge-tag badge-darjah">${escapeHtml(getDarjahLabel(item.darjah))}</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-source-pill">${sourceBadge}</span>
+                            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                            <p class="card-desc">${escapeHtml(item.desc || 'Tiada huraian ringkas.')}</p>
+                            <div class="card-footer-actions">
+                                <button type="button" class="btn btn-outline btn-edit-item">✏️ Sunting</button>
+                                <button type="button" class="btn btn-danger btn-delete-item">🗑️ Padam</button>
+                            </div>
+                        </div>
+                    `;
+
+                    card.querySelector('.btn-edit-item').addEventListener('click', () => startEditMaterial(item));
+                    card.querySelector('.btn-delete-item').addEventListener('click', () => {
+                        pendingDeleteId = item.id;
+                        document.getElementById('deleteConfirmText').textContent = `Anda pasti mahu memadam "${item.title}" daripada draf?`;
+                        document.getElementById('deleteConfirmModal').classList.add('open');
+                    });
+
+                    grid.appendChild(card);
+                });
+            }
+
+            /* ---------------------------------------------------------
+               8. LOG MASUK ADMIN (KATA LALUAN: ppidbp123)
+               --------------------------------------------------------- */
+            function openAdminAuthModal() {
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('authErrorMsg').textContent = '';
+                document.getElementById('adminAuthModal').classList.add('open');
+                setTimeout(() => document.getElementById('adminPasswordInput').focus(), 80);
+            }
+
+            function closeAdminAuthModal() {
+                document.getElementById('adminAuthModal').classList.remove('open');
+            }
+
+            function verifyAdminPassword() {
+                const pw = document.getElementById('adminPasswordInput').value;
+                const box = document.getElementById('authModalBox');
+                const errEl = document.getElementById('authErrorMsg');
+
+                if (pw === ADMIN_PASSWORD) {
+                    closeAdminAuthModal();
+                    switchView('admin');
+                    showToast('🔓 Log masuk Admin berjaya! Selamat bertugas.', 'success');
+                    roboSay('Selamat datang Admin PPID Batu Pahat! 🛡️');
+                } else {
+                    errEl.textContent = '❌ Kata laluan salah! Sila cuba lagi.';
+                    box.classList.remove('shake');
+                    void box.offsetWidth;
+                    box.classList.add('shake');
+                }
+            }
+
+            /* ---------------------------------------------------------
+               9. MUZIK LATAR PENDIDIKAN (WEB AUDIO API - TANPA URL LUAR)
+               --------------------------------------------------------- */
+            let audioCtx = null;
+            let musicPlaying = false;
+            let musicTimer = null;
+            let noteIndex = 0;
+
+            // Melodi pendidikan ceria & lembut (Skala C Major Pentatonik)
+            const EDU_MELODY = [
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 659.25, 523.25, 440.00,
+                523.25, 659.25, 880.00, 783.99,
+                659.25, 587.33, 523.25, 0
+            ];
+
+            function playSoftTone(freq, duration = 0.42) {
+                if (!audioCtx || freq <= 0) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            }
+
+            function startMusic() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    if (musicPlaying) return;
+
+                    musicPlaying = true;
+                    updateMusicButton();
+                    musicTimer = setInterval(() => {
+                        if (!musicPlaying) return;
+                        const freq = EDU_MELODY[noteIndex % EDU_MELODY.length];
+                        playSoftTone(freq, 0.48);
+                        noteIndex++;
+                    }, 520);
+                } catch (err) {
+                    console.warn('Audio tidak disokong:', err);
+                }
+            }
+
+            function stopMusic() {
+                musicPlaying = false;
+                if (musicTimer) {
+                    clearInterval(musicTimer);
+                    musicTimer = null;
+                }
+                updateMusicButton();
+            }
+
+            function updateMusicButton() {
+                const btn = document.getElementById('btnToggleMusic');
+                const label = document.getElementById('musicBtnLabel');
+                btn.classList.toggle('playing', musicPlaying);
+                label.textContent = musicPlaying ? '🔊 Muzik: ON' : '🎵 Muzik: OFF';
+            }
+
+            /* ---------------------------------------------------------
+               10. ANIMASI ROBOT BERGERAK (ROBO-PPID)
+               --------------------------------------------------------- */
+            let robotX = 24;
+            let robotDir = 1;
+            let robotMoving = true;
+            let roboSpeechTimeout = null;
+
+            const ROBO_QUOTES = [
+                'Hai! Saya Robo-PPID 🤖 Jom belajar bersama!',
+                'Khas untuk anak-anak Sekolah Agama Kerajaan Negeri Johor! 🕌',
+                'Jangan lupa tonton Video & buat Kuiz hari ini! 🎬🧩',
+                'Ilmu itu cahaya. Teruskan usaha yang hebat! ✨',
+                'Klik ⛶ Skrin Penuh bila baca Nota atau tonton Video ya! 📖'
+            ];
+
+            function roboSay(text) {
+                const bubble = document.getElementById('roboSpeech');
+                if (!bubble) return;
+                bubble.textContent = text;
+                bubble.classList.add('show');
+                clearTimeout(roboSpeechTimeout);
+                roboSpeechTimeout = setTimeout(() => {
+                    bubble.classList.remove('show');
+                }, 4200);
+            }
+
+            function animateRobot() {
+                const walker = document.getElementById('roboWalker');
+                if (walker && robotMoving) {
+                    const maxX = Math.max(40, window.innerWidth - 120);
+                    robotX += robotDir * 1.15;
+                    if (robotX >= maxX) {
+                        robotX = maxX;
+                        robotDir = -1;
+                        walker.classList.add('facing-left');
+                    } else if (robotX <= 18) {
+                        robotX = 18;
+                        robotDir = 1;
+                        walker.classList.remove('facing-left');
+                    }
+                    walker.style.transform = `translateX(${robotX}px)`;
+                }
+                requestAnimationFrame(animateRobot);
+            }
+
+            /* ---------------------------------------------------------
+               11. PENDAFTARAN EVENT LISTENERS
+               --------------------------------------------------------- */
+            // Pilihan Peranan Dashboard Hadapan
+            document.getElementById('btnChooseStudent').addEventListener('click', () => {
+                switchView('student');
+                roboSay('Selamat datang ke Portal Murid! Pilih darjah anda 🎒');
+            });
+            document.getElementById('btnChooseAdmin').addEventListener('click', openAdminAuthModal);
+
+            // Modal Kata Laluan Admin
+            document.getElementById('btnCloseAuthModal').addEventListener('click', closeAdminAuthModal);
+            document.getElementById('btnConfirmAuth').addEventListener('click', verifyAdminPassword);
+            document.getElementById('adminPasswordInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') verifyAdminPassword();
+            });
+            document.getElementById('btnTogglePw').addEventListener('click', () => {
+                const inp = document.getElementById('adminPasswordInput');
+                inp.type = inp.type === 'password' ? 'text' : 'password';
+            });
+
+            // Navigasi Murid
+            document.getElementById('btnStudentBack').addEventListener('click', () => switchView('landing'));
+            document.getElementById('btnRefreshStudentData').addEventListener('click', manualRefreshFromCloud);
+            document.getElementById('studentSearchInput').addEventListener('input', renderStudentMaterials);
+
+            document.querySelectorAll('#studentCategoryTabs .cat-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('#studentCategoryTabs .cat-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentStudentCategory = tab.dataset.cat;
+                    renderStudentMaterials();
+                });
+            });
+
+            // Navigasi Admin
+            document.getElementById('btnPreviewStudent').addEventListener('click', () => switchView('student'));
+            document.getElementById('btnAdminLogout').addEventListener('click', () => {
+                switchView('landing');
+                showToast('👋 Anda telah log keluar daripada Mod Admin.', 'info');
+            });
+
+            // Publish & Eksport HTML
+            document.getElementById('btnPublishChanges').addEventListener('click', publishChanges);
+            document.getElementById('btnExportHtmlApp').addEventListener('click', () => {
+                if (hasUnpublishedChanges()) {
+                    showToast('⚠️ Sila tekan "🚀 Publish Perubahan" terlebih dahulu sebelum memuat turun fail HTML terkini.', 'warn');
+                    return;
+                }
+            // Publish Perubahan
+            document.getElementById('btnPublishChanges').addEventListener('click', publishChanges);
+
+            // Tetapan Logo Dashboard Admin
+            document.getElementById('inputDashboardLogoFile').addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif'];
+                if (!validTypes.includes(file.type)) {
+                    showToast('⚠️ Sila pilih fail imej sahaja (PNG, JPG, WEBP, GIF).', 'warn');
+                    return;
+                }
+                try {
+                    const compressed = await compressImageFile(file, 360, 0.88, file.type === 'image/png');
+                    draftCustomLogo = compressed;
+                    applyDashboardLogo(draftCustomLogo);
+                    updatePublishBanner();
+                    showToast('🎨 Logo baru dimuat naik ke draf! Klik "🚀 Publish Perubahan" untuk kemaskini semua pelayar.', 'success');
+                } catch (err) {
+                    showToast('⚠️ Gagal mengemaskini logo.', 'warn');
+                }
+                e.target.value = '';
+            });
+
+            document.getElementById('btnResetDashboardLogo').addEventListener('click', () => {
+                draftCustomLogo = '';
+                applyDashboardLogo('');
+                updatePublishBanner();
+                showToast('🔄 Logo ditetapkan semula ke draf asal. Klik "🚀 Publish Perubahan" untuk terbitkan.', 'info');
+            });
+
+            // Borang Bahan Admin: Sumber Link vs Fail PDF/PNG
+            document.getElementById('btnSourceLink').addEventListener('click', () => setSourceType('link'));
+            document.getElementById('btnSourceFile').addEventListener('click', () => setSourceType('file'));
+
+            // Muat Naik Fail Bahan (PDF / PNG) + Drag & Drop
+            const matFileInput = document.getElementById('inputMaterialFile');
+            const matDropZone = document.getElementById('materialFileUploadZone');
+            matFileInput.addEventListener('change', (e) => handleMaterialFileUpload(e.target.files[0]));
+            matDropZone.addEventListener('dragover', (e) => { e.preventDefault(); matDropZone.classList.add('dragover'); });
+            matDropZone.addEventListener('dragleave', () => matDropZone.classList.remove('dragover'));
+            matDropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                matDropZone.classList.remove('dragover');
+                handleMaterialFileUpload(e.dataTransfer.files[0]);
+            });
+            document.getElementById('btnClearMaterialFile').addEventListener('click', clearMaterialFileUI);
+
+            // Muat Naik Gambar Kulit (Format Gambar Sahaja) + Drag & Drop
+            const coverFileInput = document.getElementById('inputImageFile');
+            const coverDropZone = document.getElementById('fileUploadZone');
+            coverFileInput.addEventListener('change', (e) => handleCoverImageUpload(e.target.files[0]));
+            coverDropZone.addEventListener('dragover', (e) => { e.preventDefault(); coverDropZone.classList.add('dragover'); });
+            coverDropZone.addEventListener('dragleave', () => coverDropZone.classList.remove('dragover'));
+            coverDropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                coverDropZone.classList.remove('dragover');
+                handleCoverImageUpload(e.dataTransfer.files[0]);
+            });
+            document.getElementById('btnClearImg').addEventListener('click', clearCoverImageUI);
+
+            // Hantar Borang Tambah / Sunting Bahan
+            document.getElementById('adminMaterialForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('editMaterialId').value;
+                const darjah = document.getElementById('inputDarjah').value;
+                const category = document.getElementById('inputCategory').value;
+                const title = document.getElementById('inputTitle').value.trim();
+                const desc = document.getElementById('inputDesc').value.trim();
+                const sourceType = document.getElementById('inputSourceType').value;
+                const link = document.getElementById('inputLink').value.trim();
+                const fileData = document.getElementById('inputMaterialData').value;
+                const fileName = document.getElementById('inputMaterialFileName').value;
+                const fileType = document.getElementById('inputMaterialFileType').value;
+                const image = document.getElementById('inputImage').value;
+
+                if (!title) {
+                    showToast('⚠️ Sila masukkan tajuk bahan.', 'warn');
+                    return;
+                }
+
+                if (sourceType === 'link' && !link) {
+                    showToast('⚠️ Sila masukkan pautan (link) bahan atau tukar ke muat naik fail PDF/PNG.', 'warn');
+                    return;
+                }
+
+                if (sourceType === 'file' && !fileData) {
+                    showToast('⚠️ Sila muat naik fail PDF atau imej PNG terlebih dahulu.', 'warn');
+                    return;
+                }
+
+                const payload = {
+                    id: editId || ('m_' + Date.now()),
+                    darjah,
+                    category,
+                    title,
+                    desc,
+                    sourceType,
+                    link: sourceType === 'link' ? link : '',
+                    fileData: sourceType === 'file' ? fileData : '',
+                    fileName: sourceType === 'file' ? fileName : '',
+                    fileType: sourceType === 'file' ? fileType : '',
+                    image: image || PRESET_IMAGES[category]
+                };
+
+                if (editId) {
+                    const idx = draftMaterials.findIndex(m => m.id === editId);
+                    if (idx !== -1) draftMaterials[idx] = payload;
+                    showToast('✏️ Draf bahan dikemaskini! Klik "Publish Perubahan" untuk terbitkan.', 'info');
+                } else {
+                    draftMaterials.unshift(payload);
+                    showToast('✅ Bahan ditambah ke draf! Klik "Publish Perubahan" untuk terbitkan.', 'success');
+                }
+
+                resetAdminForm();
+                renderAdminMaterials();
+                updatePublishBanner();
+            });
+
+            document.getElementById('btnCancelEdit').addEventListener('click', resetAdminForm);
+            document.getElementById('adminFilterDarjah').addEventListener('change', renderAdminMaterials);
+            document.getElementById('adminFilterCategory').addEventListener('change', renderAdminMaterials);
+
+            // Modal Pengesahan Padam
+            document.getElementById('btnCancelDelete').addEventListener('click', () => {
+                pendingDeleteId = null;
+                document.getElementById('deleteConfirmModal').classList.remove('open');
+            });
+            document.getElementById('btnConfirmDelete').addEventListener('click', () => {
+                if (pendingDeleteId) {
+                    draftMaterials = draftMaterials.filter(m => m.id !== pendingDeleteId);
+                    renderAdminMaterials();
+                    updatePublishBanner();
+                    showToast('🗑️ Bahan dipadam daripada draf. Klik "Publish Perubahan" untuk kemaskini murid.', 'warn');
+                }
+                pendingDeleteId = null;
+                document.getElementById('deleteConfirmModal').classList.remove('open');
+            });
+
+            // Modal Preview Terus & Skrin Penuh
+            document.getElementById('btnClosePreviewModal').addEventListener('click', closeMaterialPreview);
+            document.getElementById('btnToggleFullscreen').addEventListener('click', togglePreviewFullscreen);
+            document.getElementById('materialPreviewModal').addEventListener('click', (e) => {
+                if (e.target.id === 'materialPreviewModal') closeMaterialPreview();
+            });
+
+            // Kawalan Muzik & Robot
+            document.getElementById('btnToggleMusic').addEventListener('click', () => {
+                if (musicPlaying) stopMusic();
+                else startMusic();
+            });
+
+            document.getElementById('btnToggleRobotMove').addEventListener('click', () => {
+                robotMoving = !robotMoving;
+                document.getElementById('btnToggleRobotMove').textContent = robotMoving
+                    ? '🤖 Henti Gerak Robot'
+                    : '🤖 Gerak Robot';
+            });
+
+            document.getElementById('roboWalker').addEventListener('click', () => {
+                const quote = ROBO_QUOTES[Math.floor(Math.random() * ROBO_QUOTES.length)];
+                roboSay(quote);
+            });
+
+            /* ---------------------------------------------------------
+               12. PERMULAAN APLIKASI (WINDOW ONLOAD)
+               --------------------------------------------------------- */
+            function bootApp() {
+                applyDashboardLogo(publishedCustomLogo);
+                updateLandingStats();
+                renderStudentDarjahButtons();
+                renderStudentMaterials();
+                initRealtimeSync();
+                requestAnimationFrame(animateRobot);
+                setTimeout(() => {
+                    roboSay('Selamat datang ke BBM Digital PPID Batu Pahat! 🤖✨');
+                }, 800);
+            }
+
+            if (document.readyState === 'complete') {
+                bootApp();
+            } else {
+                window.addEventListener('load', bootApp);
+            }
+        })();
+    </script>
+</body>
+</html>
